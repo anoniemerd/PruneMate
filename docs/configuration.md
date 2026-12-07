@@ -11,6 +11,7 @@
 | `PRUNEMATE_AUTH_USER` | `admin` | Login username |
 | `PRUNEMATE_AUTH_PASSWORD_HASH` | _(none)_ | Base64 password hash; setting it enables the login |
 | `PRUNEMATE_DOCKER_HOST` | `unix:///var/run/docker.sock` | Docker endpoint of the "Local" host, e.g. `tcp://socket-proxy:2375` |
+| `PRUNEMATE_DOCKER_TIMEOUT` | `180` | Seconds before a Docker API call is aborted; increase this when pruning many images takes longer |
 | `PRUNEMATE_API_KEY` | _(none)_ | When set, `/stats` and `/api/stats` require this key (`X-API-Key` header or `?api_key=`) |
 | `PRUNEMATE_SESSION_HOURS` | `12` | How long a login stays valid |
 | `PRUNEMATE_COOKIE_SECURE` | `false` | Set to `true` when PruneMate is served over HTTPS |
