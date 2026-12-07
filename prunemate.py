@@ -265,6 +265,9 @@ app.config.update(
     TEMPLATES_AUTO_RELOAD=False,
 )
 
+# Docker API calls can take longer than the SDK default on hosts with many images
+DOCKER_TIMEOUT = _env_int("PRUNEMATE_DOCKER_TIMEOUT", 180, minimum=1)
+
 # Trust X-Forwarded-* headers only when explicitly configured (number of proxies in front)
 _trusted_proxies = _env_int("PRUNEMATE_TRUSTED_PROXIES", 0, minimum=0)
 if _trusted_proxies > 0:
@@ -1278,7 +1281,7 @@ def create_docker_client(host_url: str, tls_name: str = ""):
 
     try:
         if host_url.startswith("unix://"):
-            return docker.DockerClient(base_url=host_url)
+            return docker.DockerClient(base_url=host_url, timeout=DOCKER_TIMEOUT)
         if host_url.startswith(("tcp://", "http://", "https://")):
             tls = _tls_config_for(tls_name) if tls_name else False
             client = docker.DockerClient(base_url=host_url, timeout=5, tls=tls)
@@ -1288,7 +1291,7 @@ def create_docker_client(host_url: str, tls_name: str = ""):
             except Exception:
                 client.close()
                 raise
-            client.api.timeout = 60
+            client.api.timeout = DOCKER_TIMEOUT
             return client
         log(f"Unsupported Docker host URL scheme: {host_url}")
         return None

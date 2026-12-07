@@ -129,7 +129,7 @@ Protection rules are passed to Docker as prune filters (`label!=<protect_label>`
 - **Remote Hosts**: docker-socket-proxy at `tcp://host:2375`, or mutual TLS at `tcp://host:2376`
   with certificates from `/certs/<folder>/{ca,cert,key}.pem` (server certificate and host name are verified)
 - **Per-host Results**: Separate statistics and error handling for each host
-- **Health Check**: Remote connections are verified with a Docker ping (5s connect timeout, 60s afterwards for operations)
+- **Health Check**: Remote connections are verified with a Docker ping (5s connect timeout, then `PRUNEMATE_DOCKER_TIMEOUT` seconds for operations; default 180)
   - The UI polls `/hosts/status` every 60 seconds and colors each host's status dot: green (online), red (offline), grey (disabled), amber (checking/unavailable)
 
 ### Notification Flow

@@ -341,6 +341,7 @@ More options (session length, HTTPS, reverse proxies): [Configuration](docs/conf
 | `PRUNEMATE_AUTH_USER` | `admin` | Login username |
 | `PRUNEMATE_AUTH_PASSWORD_HASH` | _(none)_ | Turns on the login |
 | `PRUNEMATE_DOCKER_HOST` | `unix:///var/run/docker.sock` | How PruneMate reaches the local Docker, e.g. `tcp://socket-proxy:2375` |
+| `PRUNEMATE_DOCKER_TIMEOUT` | `180` | Seconds before a Docker API call is aborted |
 | `PRUNEMATE_API_KEY` | _(none)_ | Requires a key for the stats endpoints (Homepage widget) |
 | `PRUNEMATE_COOKIE_SECURE` | `false` | Set to `true` when you serve PruneMate over HTTPS |
 | `PRUNEMATE_TRUSTED_PROXIES` | `0` | Set to `1` behind a reverse proxy (Nginx Proxy Manager, Traefik, …) |
